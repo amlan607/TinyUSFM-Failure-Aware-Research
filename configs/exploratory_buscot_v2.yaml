@@ -1,0 +1,86 @@
+# V2 cohort plan. User attestation is recorded, not relabelled as an official third-party grant.
+# No training is requested or enabled by this review/rebuild task.
+schema_version: 1
+stage: exploratory_buscot_plan
+execution_enabled: false
+model_variant: frozen
+segmentation_head: existing_reference_fpn
+output_root: runs/exploratory_buscot_baseline_v2
+encoder:
+  artifact:
+    path: checkpoints/official_tinyusfm_20261119/TinyUSFM.pth
+    sha256: 776a50eeff402802c8cd06e00fe9de73df4161504fa733284bc240904b48252c
+  source_repository: https://github.com/MacDunno/TinyUSFM
+  source_commit: f3096e97da3814011c5f59176b5cc19b5477ac64
+  usage_permission:
+    status: unverified
+    reference: User attestation received; external artifact/source scope not independently
+      certified
+    evidence:
+      path: reports/buscot_individual_ai_review_20261120/user_attestation.json
+      sha256: 685ab17e89be9749a1a22828a1380e535ebfc2ff9f92364bbc815590b3a6a9e5
+data:
+  source: BUS-CoT
+  anatomy: breast
+  task: color_doppler_binary_lesion
+  segmentation_target: lesion_not_blood_flow
+  group_status: provisional_released_patient_id
+  clinical_validation: pending
+  provisional_manifest: reports/buscot_individual_ai_review_20261120/cohort_v2_final/provisional_cohort.jsonl
+  partitions: reports/buscot_individual_ai_review_20261120/cohort_v2_final/partitions.json
+  summary: reports/buscot_individual_ai_review_20261120/cohort_v2_final/summary.json
+  mask_decoder: binary_0_1
+  usage_permission:
+    status: unverified
+    reference: User attestation received; external artifact/source scope not independently
+      certified
+    evidence:
+      path: reports/buscot_individual_ai_review_20261120/user_attestation.json
+      sha256: 685ab17e89be9749a1a22828a1380e535ebfc2ff9f92364bbc815590b3a6a9e5
+input:
+  channels: 3
+  height: 224
+  width: 224
+  image_interpolation: bilinear
+  mask_interpolation: nearest
+  normalization: imagenet
+  mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  std:
+  - 0.229
+  - 0.224
+  - 0.225
+  augmentation: none
+training:
+  seed: 42
+  split_seed: 42
+  deterministic: true
+  device: cpu
+  cpu_threads: 1
+  batch_size: 1
+  max_optimizer_steps: 20
+  optimizer: adamw
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  precision: float32
+  sampling: uniform_images
+  train_partitions:
+  - L_seed
+  loss: soft_dice_plus_binary_cross_entropy_with_logits
+  lambda_ce: 1.0
+  dice_epsilon: 1.0e-06
+  probability_threshold: 0.5
+validation:
+  stopping_partition: V_stop
+  calibration_partition: V_cal
+  assessment_partition: T
+  assessment_locked: true
+  every_optimizer_steps: 5
+  model_selection: none_fixed_optimizer_steps
+  calibration_action: not_fit_in_this_milestone
+  metric_grid: resized_224
+  metrics:
+  - patient_macro_dice
+  - patient_macro_iou

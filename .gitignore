@@ -1,0 +1,39 @@
+# Local environments and caches
+.venv/
+.python/
+.uv-cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+
+# Private data, labels, generated artifacts, model binaries
+data/**
+!data/README.md
+checkpoints/**
+!checkpoints/README.md
+runs/**
+!runs/README.md
+reports/**
+!reports/README.md
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.npy
+*.npz
+
+# Local credentials/settings
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

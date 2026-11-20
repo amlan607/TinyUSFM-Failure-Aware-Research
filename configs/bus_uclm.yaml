@@ -1,0 +1,18 @@
+# Local official v3 audit only. No downloader; no train command.
+dataset: bus_uclm_v3
+image_dir: data/raw/bus_uclm_v3/BUS-UCLM/images
+mask_dir: data/raw/bus_uclm_v3/BUS-UCLM/masks
+metadata_csv: null  # Set to actual publisher CSV path after obtaining v3.
+review_csv: null    # Optional project review; missing review means zero eligible records.
+metadata_columns:
+  image_name: null  # Bind to real publisher header; these are project binding keys.
+  doppler: null
+  marks: null
+  combined: null
+flag_true: null
+flag_false: null
+# Resize + ImageNet normalization matches inspected official TinyUSFM loader.
+size: [224, 224]
+normalization: tinyusfm_imagenet
+augmentation: none
+# No clinical augmentation or partition sizes have been silently approved.

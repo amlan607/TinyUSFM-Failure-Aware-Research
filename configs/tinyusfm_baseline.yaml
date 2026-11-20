@@ -1,0 +1,50 @@
+# Draft engineering recipe. This does not approve a cohort or authorize a scientific run.
+schema_version: 1
+stage: tinyusfm_segmentation_baseline
+output_root: runs/tinyusfm_baseline
+model:
+  variant: frozen  # full and lora use this same topology; change only in a reviewed recipe
+  lora_rank: 4
+  lora_scale: 4.0
+encoder:
+  artifact: null  # {path: checkpoints/.../TinyUSFM.pth, sha256: <verified digest>}
+  source_repository: https://github.com/MacDunno/TinyUSFM
+  source_commit: f3096e97da3814011c5f59176b5cc19b5477ac64
+  license_status: unverified
+  license_reference: null
+data:
+  anatomy: breast
+  source: BUS-UCLM
+  manifest: null
+  mask_index: null
+  cohort_review: null
+  image_root: data/raw
+  mask_root: data/raw
+  train_partitions: [L_seed]
+  validation_partition: V_stop
+  assessment_partition: T
+  decoder: bus_uclm_rgb
+  augmentation: none
+protocol:
+  status: unresolved
+  document: null
+  task: color_doppler_binary_lesion
+  reference_reproduction: false
+  holdout_locked: false
+  metric_grid: resized_224
+training:
+  seed: 42
+  deterministic: true
+  device: cpu
+  cpu_threads: 1
+  epochs: 1
+  batch_size: 2
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  lambda_ce: 1.0
+  dice_epsilon: 0.000001
+  probability_threshold: 0.5
+  optimizer: adamw
+  precision: float32
+  sampling: uniform_images
+  stopping: fixed_epochs

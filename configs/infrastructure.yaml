@@ -1,0 +1,18 @@
+# Infrastructure-only configuration. Null values are unresolved scientific decisions.
+schema_version: 1
+stage: infrastructure
+project_name: tinyusfm-failure-aware
+seed: 42
+deterministic: true
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  runs: runs
+  checkpoints: checkpoints
+research:
+  enabled: false
+  protocol_status: unresolved
+  task: null
+  failure_threshold: null
+  checkpoint_path: null
+  checkpoint_sha256: null

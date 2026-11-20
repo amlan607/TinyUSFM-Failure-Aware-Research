@@ -1,0 +1,177 @@
+# Descriptive dataset-level evidence registry, NOT a runnable preprocessing configuration.
+# Publication counts are not locally validated counts or eligible Doppler patient counts.
+schema_version: 1
+audited_on: '2026-11-19'
+evidence_scope: official_publications_author_code_and_public_landing_records
+local_file_audit_status: unavailable_no_real_release_downloaded
+datasets:
+  bus_uclm:
+    name: 'BUS-UCLM: Breast ultrasound lesion segmentation dataset'
+    proposal_reference: 22
+    anatomy: breast
+    source:
+      landing_url: https://data.mendeley.com/datasets/7fvgj4jsp7/3
+      version: 3
+      doi: 10.17632/7fvgj4jsp7.3
+      descriptor_url: https://www.nature.com/articles/s41597-025-04562-3
+      author_code_url: https://github.com/noeliavallez/BUS-UCLM-Dataset
+      inspected_author_code_commit: d9aa230cd1ab5f546746bef1380196e91f6b33a8
+    access:
+      landing_record: verified_accessible_through_web_tool
+      direct_local_retrieval: blocked_http_403
+      release_archive: not_downloaded
+      published_access: public
+      registration_required: not_established
+      automatic_restricted_downloads_performed: false
+      version_caveat: author_readme_download_example_targets_v1_despite_citing_v3
+    license:
+      status: verified_for_official_v3_record
+      identifier: CC-BY-4.0
+      evidence_url: https://data.mendeley.com/datasets/7fvgj4jsp7/3
+      obligations: attribution_and_indication_of_changes
+      restrictions_note: verify_artifact_version_and_accompanying_terms_before_use
+    modalities:
+      reported: [B-mode_ultrasound, Doppler_ultrasound]
+      selection_rule: only_explicitly_audited_Color_Doppler_files_for_target_cohort
+      metadata_support: descriptor_documents_Doppler_visual_marks_and_combined_image_flags
+      exact_csv_columns: null
+      per_file_color_doppler_confirmation: pending
+      warning: generic_Doppler_flag_or_colored_UI_is_not_sufficient_color_flow_verification
+    segmentation:
+      target: breast_lesion_contours
+      native_labels:
+        background_or_normal_tissue: [0, 0, 0]
+        benign_lesion: [0, 255, 0]
+        malignant_lesion: [255, 0, 0]
+      planned_binary_mapping: union_of_documented_benign_and_malignant_lesion_pixels
+      label_mapping_status: specified_in_project_methodology_not_locally_validated
+      missing_mask_policy: reject_never_infer_normal_tissue
+      lesion_flow_distinction: masks_are_lesion_regions_not_blood_flow
+    formats:
+      images: PNG_converted_from_anonymized_DICOM
+      masks: separate_RGB_PNG
+      author_script_layout: BUS-UCLM/images_and_BUS-UCLM/masks_with_matching_basenames
+      release_layout_verified_locally: false
+    patient_identifiers:
+      status: documented_by_descriptor_and_author_partition_script
+      convention: four_letter_anonymized_patient_prefix_before_underscore
+      example_pattern: XXXX_YYY.png
+      example_is_real_patient: false
+      local_group_validation: pending
+      policy: keep_all_views_modalities_examinations_and_panels_of_patient_together
+    verified_reported_size:
+      evidence_url: https://data.mendeley.com/datasets/7fvgj4jsp7/3
+      total_images: 683
+      total_patients: 38
+      benign_images: 174
+      malignant_images: 90
+      normal_images: 419
+      doppler_images: null
+      color_doppler_patients: null
+    local_verified_size:
+      images: null
+      masks: null
+      patients: null
+      eligible_color_doppler_image_mask_pairs: null
+      eligible_color_doppler_patients: null
+    acquisition_domain:
+      site: Ciudad_Real_General_University_Hospital_Spain
+      scanner: Siemens_ACUSON_S2000
+      acquisition_period: '2022-2023'
+      single_center: true
+    suitability:
+      publication_level: Doppler_containing_lesion_segmentation_candidate
+      current_engineering_status: conditional_pending_release_and_metadata_audit
+      approved_real_cohort: false
+      limitations:
+        - small_patient_cohort_before_Doppler_filtering
+        - combined_panels_require_image_mask_coordinate_review
+        - visible_marks_can_create_segmentation_shortcuts
+        - normal_images_can_inflate_macro_scores_without_stratified_reporting
+        - no_verified_scanner_shift_within_this_single_scanner_collection
+        - Color_Doppler_subset_size_and_independent_groups_unverified
+  mmotu:
+    name: Multi-Modality_Ovarian_Tumor_Ultrasound_Image_Dataset
+    proposal_reference: 21
+    anatomy: ovary
+    source:
+      landing_url: https://github.com/cv516Buaa/MMOTU_DS2Net
+      version: release_archive_version_unverified
+      original_manuscript_url: https://arxiv.org/html/2207.06799
+      original_manuscript_version: 2207.06799v4
+      inspected_code_commit: be8455e70d2f73bdc9143236eacce4b5b38b604c
+      author_linked_archive_folder: https://drive.google.com/drive/folders/1c5n0fVKrM9-SZE1kacTXPt1pt844iAs1
+    access:
+      author_repository: verified_accessible
+      linked_google_drive_folder: inaccessible_to_browsing_tool
+      release_archive: not_downloaded
+      registration_required: not_established
+      automatic_restricted_downloads_performed: false
+      restriction_note: public_link_is_not_evidence_of_dataset_specific_reuse_permission
+    license:
+      status: dataset_image_mask_license_unverified
+      identifier: null
+      code_license: Apache-2.0_MMSegmentation_authors
+      code_license_url: https://github.com/cv516Buaa/MMOTU_DS2Net/blob/be8455e70d2f73bdc9143236eacce4b5b38b604c/LICENSE
+      code_license_does_not_establish_image_rights: true
+      required_action: obtain_authoritative_dataset_specific_research_use_and_redistribution_terms
+    modalities:
+      reported: [conventional_2D_ultrasound, Color_Doppler_Flow_Imaging, CEUS]
+      target_subset: explicitly_audited_CDFI_records_with_lesion_masks_in_OTU_2d
+      excluded_as_Doppler_substitutes: [conventional_2D_ultrasound, OTU_CEUS]
+      per_file_CDFI_map: unverified
+      naming_caveat: author_OTU_3d_folder_means_OTU_CEUS_not_proven_volumetric_Doppler
+    segmentation:
+      target: ovarian_tumor_lesion_area
+      code_classes: [background, OvarianTumor]
+      pixel_wise_annotation: documented_in_manuscript_and_author_readme
+      native_stored_pixel_values: null
+      visualization_palette_is_not_storage_encoding: true
+      normal_ovary_mask_meaning: requires_release_review
+      missing_mask_policy: reject_never_infer_normal_tissue
+    formats:
+      code_expected_images: '.JPG'
+      code_expected_masks: '_binary.PNG'
+      code_expected_directories: [OTU_2d/images, OTU_2d/annotations]
+      code_evidence_url: https://github.com/cv516Buaa/MMOTU_DS2Net/blob/be8455e70d2f73bdc9143236eacce4b5b38b604c/mmseg/datasets/mmotu.py
+      release_layout_verified_locally: false
+    patient_identifiers:
+      status: patient_counts_and_original_outer_split_claim_documented
+      released_image_to_patient_map: unverified
+      infer_patient_ID_from_numeric_filename: forbidden
+      internal_CV_warning: manuscript_explicitly_permits_same_patient_training_validation_overlap
+      source_cv_not_acceptable_for_this_project: true
+    verified_reported_size:
+      evidence_url: https://arxiv.org/html/2207.06799
+      total_images: 1639
+      total_patients: 294
+      OTU_2d_images: 1469
+      conventional_2D_images: 1253
+      CDFI_images: 216
+      CEUS_images: 170
+      CDFI_patients: null
+    local_verified_size:
+      images: null
+      masks: null
+      patients: null
+      eligible_color_doppler_image_mask_pairs: null
+      eligible_color_doppler_patients: null
+    acquisition_domain:
+      site: Beijing_Shijitan_Hospital_Capital_Medical_University_China
+      scanner: Mindray_Resona8
+      single_center: true
+    suitability:
+      publication_level: confirmed_CDFI_and_lesion_segmentation_candidate
+      current_engineering_status: blocked_pending_data_terms_patient_map_and_CDFI_file_audit
+      approved_real_cohort: false
+      limitations:
+        - published_patient_total_is_not_CDFI_patient_total
+        - original_internal_cross_validation_is_not_patient_disjoint
+        - visible_symbols_and_repeated_views_require_shortcut_and_duplicate_audit
+        - no_verified_scanner_shift_within_this_single_scanner_collection
+        - CEUS_is_a_separate_modality_not_a_Color_Doppler_fallback
+cross_dataset_policy:
+  pool_breast_and_ovary_as_one_domain: false
+  substitute_non_Doppler_without_explicit_scope_approval: false
+  generate_missing_labels_or_patient_identifiers: false
+  real_training_authorized_by_this_registry: false

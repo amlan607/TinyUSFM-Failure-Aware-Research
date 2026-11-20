@@ -1,0 +1,3 @@
+# Local dataset exports and archives must stay outside version control.
+*
+!.gitignore
