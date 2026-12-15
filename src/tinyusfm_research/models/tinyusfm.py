@@ -94,23 +94,28 @@ class _Block(nn.Module):
         return tokens + self.drop_path(self.mlp(self.norm2(tokens)))
 
 
-def _validate_images(images):
+def _validate_images(images, image_size: int = 224):
     if (
         not isinstance(images, torch.Tensor)
         or images.ndim != 4
         or images.shape[0] < 1
-        or tuple(images.shape[1:]) != (3, 224, 224)
+        or tuple(images.shape[1:]) != (3, image_size, image_size)
         or not images.is_floating_point()
         or not torch.isfinite(images).all()
     ):
-        raise ResearchIntegrityError("TinyUSFM requires finite floating RGB [B,3,224,224] inputs")
+        raise ResearchIntegrityError(
+            f"TinyUSFM requires finite floating RGB [B,3,{image_size},{image_size}] inputs"
+        )
 
 
 class TinyUSFMBackbone(nn.Module):
     """Twelve-head ViT-Tiny variant with four same-resolution intermediate outputs."""
 
-    def __init__(self):
+    def __init__(self, *, image_size: int = 224):
         super().__init__()
+        if type(image_size) is not int or image_size not in {128, 224}:
+            raise ResearchIntegrityError("Explicit TinyUSFM image_size must be 128 or 224")
+        self.image_size = image_size
         self.embed_dim = self.embed_dims = 192
         self.depth = 12
         self.num_heads = 12
@@ -130,15 +135,27 @@ class TinyUSFMBackbone(nn.Module):
                     nn.init.zeros_(module.bias)
 
     def forward(self, images):
-        _validate_images(images)
+        _validate_images(images, self.image_size)
+        grid = self.image_size // self.patch_size
         tokens = self.patch_embed(images)
         tokens = torch.cat((self.cls_token.expand(images.shape[0], -1, -1), tokens), dim=1)
-        tokens = tokens + self.pos_embed
+        # Keep the trained 14x14 parameter grid and checkpoint tensor shapes intact.
+        # The opt-in 128px benchmark is a declared input-recipe deviation, not a
+        # different encoder. The reference 224px path is exactly unchanged.
+        position = self.pos_embed
+        if grid != 14:
+            patches = self.pos_embed[:, 1:].reshape(1, 14, 14, 192).permute(0, 3, 1, 2)
+            patches = F.interpolate(patches, size=(grid, grid), mode="bicubic", align_corners=False)
+            patches = patches.permute(0, 2, 3, 1).reshape(1, grid * grid, 192)
+            position = torch.cat((self.pos_embed[:, :1], patches), dim=1)
+        tokens = tokens + position
         features = []
         for index, block in enumerate(self.blocks):
             tokens = block(tokens)
             if index in self.out_indices:
-                features.append(tokens[:, 1:].transpose(1, 2).reshape(images.shape[0], 192, 14, 14))
+                features.append(
+                    tokens[:, 1:].transpose(1, 2).reshape(images.shape[0], 192, grid, grid)
+                )
         return tuple(features)
 
 
@@ -194,14 +211,27 @@ class _FPNHead(nn.Module):
 class TinyUSFMSegmentor(nn.Module):
     """Reference-compatible encoder/neck/FPN with explicit initialization and update policy."""
 
-    def __init__(self, variant: str = "frozen", *, lora_rank: int = 4, lora_scale: float = 4):
+    def __init__(
+        self,
+        variant: str = "frozen",
+        *,
+        lora_rank: int = 4,
+        lora_scale: float = 4,
+        image_size: int = 224,
+    ):
         super().__init__()
         if variant not in {"frozen", "full", "lora"}:
             raise ValueError("variant must be frozen, full or lora")
         self.variant = variant
+        self.image_size = image_size
+        self.resolution_recipe = (
+            "reference_224"
+            if image_size == 224
+            else "128_benchmark_bicubic_patch_position_interpolation_align_corners_false"
+        )
         self.initialization = "untrained"
         self.encoder_provenance = None
-        self.backbone = TinyUSFMBackbone()
+        self.backbone = TinyUSFMBackbone(image_size=image_size)
         self.neck = _FeaturePyramid()
         self.decode_head = _FPNHead()
         if variant != "full":
@@ -219,9 +249,11 @@ class TinyUSFMSegmentor(nn.Module):
         return self
 
     def forward(self, images):
-        _validate_images(images)
+        _validate_images(images, self.image_size)
         logits = self.decode_head(self.neck(self.backbone(images)))
-        return F.interpolate(logits, size=(224, 224), mode="bilinear", align_corners=False)
+        return F.interpolate(
+            logits, size=(self.image_size, self.image_size), mode="bilinear", align_corners=False
+        )
 
 
 def load_pretrained_encoder(model: TinyUSFMSegmentor, artifact: VerifiedArtifact) -> dict:

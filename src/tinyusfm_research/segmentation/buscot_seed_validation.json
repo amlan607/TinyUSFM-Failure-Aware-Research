@@ -1,0 +1,178 @@
+{
+  "002064": {
+    "group_id": "ROCO@000069",
+    "height": 421,
+    "image_sha256": "614d4650bb7e85dda4c4c0b71b97cfd8b3ea9bc2d1160afd824357b8a5927782",
+    "mask_sha256": [
+      "15d474c3f40e1ce651a67144c492e8a939157a044fdab4e4dc9eb0e1bdd5d0dc"
+    ],
+    "partition": "L_seed",
+    "source_dataset": "ROCO",
+    "width": 602
+  },
+  "002169": {
+    "group_id": "TUHD@000222",
+    "height": 632,
+    "image_sha256": "7b575f4ec63ad9ff02da108b2c22201c3163912a12874566090e280604b05b04",
+    "mask_sha256": [
+      "a35369df501e5b26f10345fc8439f17e4f06d8be9e9b98d883affce6ee5d8c3b"
+    ],
+    "partition": "V_stop",
+    "source_dataset": "TUHD",
+    "width": 861
+  },
+  "002199": {
+    "group_id": "TUHD@000068",
+    "height": 522,
+    "image_sha256": "37876c912edbae1a6af6446033a556e20322726f9ccb70c78539120af6fbfc95",
+    "mask_sha256": [
+      "1334c00e908b8448816aa68fe9584915bf2b1c028f37090b32a31153e98ebf48"
+    ],
+    "partition": "L_seed",
+    "source_dataset": "TUHD",
+    "width": 768
+  },
+  "002206": {
+    "group_id": "TUHD@000101",
+    "height": 522,
+    "image_sha256": "403171e33e353eb51a0dbd7890d5ab567d3855f7156d16e7df2d20988ea393b2",
+    "mask_sha256": [
+      "02af538bd2ae09479e7e9f7ec4bd940bb4080a2c50a7f24aa3441f594c37ef63"
+    ],
+    "partition": "V_stop",
+    "source_dataset": "TUHD",
+    "width": 768
+  },
+  "002247": {
+    "group_id": "TUHD@000205",
+    "height": 523,
+    "image_sha256": "f80190ce3a44bc9db2eeec3b545306761c5dcf62ebd047e63f6e1581dca0b30c",
+    "mask_sha256": [
+      "23c9a66945b71e48cbdeaf091f122a14d1ce35b4deda0c4af38cab708208ba9a"
+    ],
+    "partition": "V_stop",
+    "source_dataset": "TUHD",
+    "width": 769
+  },
+  "002288": {
+    "group_id": "TUHD@000219",
+    "height": 520,
+    "image_sha256": "470ea16d7c25310345339f20f5eb5c911f710d65a711c1021b38ca8f0942d8f0",
+    "mask_sha256": [
+      "ffacd3211c29a87d6c52d3f3276f3fd8b18437045d7df9faf52ea323a3e5514d"
+    ],
+    "partition": "L_seed",
+    "source_dataset": "TUHD",
+    "width": 768
+  },
+  "002314": {
+    "group_id": "TUHD@000230",
+    "height": 304,
+    "image_sha256": "ea07ed3579b4ddd2ae5f546d8ad916136d4bd8894bf65c88bd26a2513a41c762",
+    "mask_sha256": [
+      "9fb980f81abfc8ca92b6c200e4704ba53cb755db029b7cd1f8bd2d4f19f6b6d6"
+    ],
+    "partition": "V_stop",
+    "source_dataset": "TUHD",
+    "width": 452
+  },
+  "002319": {
+    "group_id": "TUHD@000232",
+    "height": 306,
+    "image_sha256": "1a3d3c82b1176a741ad800219a1cbdb19775a4fc0a22a2e827a2672bf1e6856b",
+    "mask_sha256": [
+      "f29942f1774ea0f066467ba5e575c43b25de5239c25d031e131d4d3b66152b7e"
+    ],
+    "partition": "V_stop",
+    "source_dataset": "TUHD",
+    "width": 452
+  },
+  "002321": {
+    "group_id": "TUHD@000234",
+    "height": 305,
+    "image_sha256": "6df3a7816961862be487ca25a6977baab6d0376aa5f1b8d7d9b279c577ae1a10",
+    "mask_sha256": [
+      "a806e66ac77883457d2729b1e343799a6e626e0f5e8ccd092078705ac88f405c"
+    ],
+    "partition": "L_seed",
+    "source_dataset": "TUHD",
+    "width": 452
+  },
+  "002335": {
+    "group_id": "TUHD@000240",
+    "height": 305,
+    "image_sha256": "0ec6529ef480668ed2c8d06025c9a585b01787778b0a54cf977b731c43b75ed2",
+    "mask_sha256": [
+      "c3b2b044dbbe8ae667d9424c7dfe4dc48376f7d8daac2e4fc59f91ded3b8abac"
+    ],
+    "partition": "V_stop",
+    "source_dataset": "TUHD",
+    "width": 451
+  },
+  "002337": {
+    "group_id": "TUHD@000241",
+    "height": 305,
+    "image_sha256": "78bed748963d4d4b49c558c2f42b50b71878521318850b27096f6d9e23b70bd0",
+    "mask_sha256": [
+      "b335af7597c2175bb2bf130015aa6107c500a2c82fac10b442c6f62c07b9ce7e"
+    ],
+    "partition": "L_seed",
+    "source_dataset": "TUHD",
+    "width": 452
+  },
+  "002340": {
+    "group_id": "TUHD@000242",
+    "height": 311,
+    "image_sha256": "28ab28ab16f3231ac4f425ef0233d34caccf2dbcaba7cc0c01767b3f6311c189",
+    "mask_sha256": [
+      "02b940a9c6ed9c6916bd2375ae6a902d2d2274e75c8290d1e170745607d99a1e"
+    ],
+    "partition": "L_seed",
+    "source_dataset": "TUHD",
+    "width": 460
+  },
+  "002386": {
+    "group_id": "TUHD@000265",
+    "height": 873,
+    "image_sha256": "1f4dd6f16abbabe6b81beaf9dbd57b8f961fccb50898009606ed3a95b4c45270",
+    "mask_sha256": [
+      "438acee4de8b369b26ea60ed288ca8a005fe0795c02b2cf20939b35ae96923ff"
+    ],
+    "partition": "L_seed",
+    "source_dataset": "TUHD",
+    "width": 1279
+  },
+  "002633": {
+    "group_id": "TUHD@000059",
+    "height": 897,
+    "image_sha256": "b4e312da52658d323151a2b9fa817360a4f3f0d04bb04819cc52a5d77893baff",
+    "mask_sha256": [
+      "d5f8996e07315dfefb974e426c9d3d117d0319407589cd9d44ba1648b126e8b0"
+    ],
+    "partition": "L_seed",
+    "source_dataset": "TUHD",
+    "width": 1005
+  },
+  "007269": {
+    "group_id": "Web data@000695",
+    "height": 371,
+    "image_sha256": "f766de04f54bb105e2947dc9a7959bbf740d91389ba4cdd9a1ee2b7aff3d1a7b",
+    "mask_sha256": [
+      "b203ccfcce65de8264fb5c88922c823a8585e614ba71d97547538f3baac22d59"
+    ],
+    "partition": "V_stop",
+    "source_dataset": "Web data",
+    "width": 498
+  },
+  "007916": {
+    "group_id": "Web data@000407",
+    "height": 720,
+    "image_sha256": "76bafc7dbe1897cabc7e930cd6c1b73d5ef3c6a070743e78bbb965a3170d6130",
+    "mask_sha256": [
+      "56215e13bace5d547b1d37bf69eb8fe59b1e19eb33a0c0514d5053be47fa90f1"
+    ],
+    "partition": "V_stop",
+    "source_dataset": "Web data",
+    "width": 960
+  }
+}

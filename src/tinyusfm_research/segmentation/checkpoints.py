@@ -64,10 +64,16 @@ def _rng_state() -> dict:
         },
         "torch": torch.get_rng_state(),
         "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [],
+        "mps": torch.mps.get_rng_state().cpu() if _mps_available() else None,
         "deterministic": torch.are_deterministic_algorithms_enabled(),
         "cudnn_benchmark": torch.backends.cudnn.benchmark,
         "cudnn_deterministic": torch.backends.cudnn.deterministic,
     }
+
+
+def _mps_available() -> bool:
+    backend = getattr(torch.backends, "mps", None)
+    return backend is not None and backend.is_available()
 
 
 def _numpy_state(state):
@@ -93,6 +99,22 @@ def _validate_rng(state, generator_state) -> None:
             raise ValueError(
                 "CUDA RNG device count differs; exact resume needs the same environment"
             )
+        mps_available = _mps_available()
+        if "mps" not in state:
+            if mps_available:
+                raise ValueError("Legacy checkpoint lacks MPS RNG state for exact MPS resume")
+        elif (state["mps"] is not None) != mps_available:
+            raise ValueError("MPS availability differs; exact resume needs the same environment")
+        elif mps_available:
+            mps_state = state["mps"]
+            if (
+                not isinstance(mps_state, torch.Tensor)
+                or mps_state.device.type != "cpu"
+                or mps_state.dtype != torch.uint8
+                or mps_state.ndim != 1
+                or mps_state.numel() != torch.mps.get_rng_state().numel()
+            ):
+                raise ValueError("Invalid MPS random generator state")
         for key in ("deterministic", "cudnn_benchmark", "cudnn_deterministic"):
             if type(state[key]) is not bool:
                 raise ValueError("Invalid backend flags")
@@ -108,6 +130,8 @@ def _restore_rng(state) -> None:
     torch.set_rng_state(state["torch"])
     if state["cuda"]:
         torch.cuda.set_rng_state_all(state["cuda"])
+    if state.get("mps") is not None and _mps_available():
+        torch.mps.set_rng_state(state["mps"])
     torch.use_deterministic_algorithms(state["deterministic"])
     torch.backends.cudnn.benchmark = state["cudnn_benchmark"]
     torch.backends.cudnn.deterministic = state["cudnn_deterministic"]

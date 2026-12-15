@@ -33,17 +33,28 @@ class VerifiedArtifact:
     source_commit: str
 
 
-def verify_pretrained_artifact(provenance: CheckpointProvenance) -> VerifiedArtifact:
+def verify_pretrained_artifact(
+    provenance: CheckpointProvenance, *, user_directed_reference: str | None = None
+) -> VerifiedArtifact:
     """Fail closed unless a nonempty local artifact matches pinned provenance.
 
     This does not inspect tensors, load weights, establish their training history,
-    or independently authenticate a license declaration. A future integration must
+    or independently authenticate a license declaration. An explicit user-directed
+    reference permits identity verification with license_status='unverified'; it
+    does not turn that instruction into a rights-holder grant. A future integration must
     separately verify expected backbone keys and shapes before claiming a loaded
     pretrained model. Nothing here downloads resources or calls ``torch.load``.
     """
     if provenance.initialization != "pretrained":
         raise ResearchIntegrityError("An untrained artifact cannot be verified as pretrained.")
-    if provenance.license_status != "verified" or not provenance.license_reference.strip():
+    user_directed = (
+        provenance.license_status == "unverified"
+        and isinstance(user_directed_reference, str)
+        and bool(user_directed_reference.strip())
+    )
+    if not user_directed and (
+        provenance.license_status != "verified" or not provenance.license_reference.strip()
+    ):
         raise ResearchIntegrityError("Verified artifact-specific license evidence is required.")
     url = urlparse(provenance.source_repository)
     if url.scheme != "https" or not url.netloc or not url.path.strip("/"):

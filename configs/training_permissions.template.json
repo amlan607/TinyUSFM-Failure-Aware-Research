@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "unresolved",
+  "note": "Template only. Do not change status until documentary grants and applicable terms have been independently checked. See docs/TRAINING_COMMANDS.md for the required evidence schema. A blanket user attestation is not a rights-holder grant.",
+  "dataset_grants": [],
+  "checkpoint_grant": {
+    "artifact_sha256": "776a50eeff402802c8cd06e00fe9de73df4161504fa733284bc240904b48252c",
+    "provider_url": "",
+    "review_reference": "",
+    "allowed_actions": [],
+    "evidence": {"path": "", "sha256": ""}
+  }
+}

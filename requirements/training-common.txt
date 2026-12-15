@@ -1,0 +1,6 @@
+# Python 3.12. Install the platform-specific torch==2.6.0 wheel separately.
+# Match pyproject.toml; the existing uv.lock intentionally remains CPU-specific.
+numpy==2.1.2
+pillow==11.0.0
+PyYAML==6.0.2
+pydantic==2.10.6

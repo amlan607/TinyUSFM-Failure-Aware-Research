@@ -220,3 +220,17 @@ Omit `--existing-artifact` only for an explicitly intended download of the autho
 public artifact; choose a fresh output directory. Acquisition does not verify its license
 or pretraining history. The approved methodology and earlier audits remain historical,
 unchanged records; the baseline report records current implementation status.
+
+## BUS-CoT M1 and Kaggle baseline workflow (2026-11-20)
+
+The provisional cohort now has 103 images / 98 released groups. The new portable
+BUS-CoT adapter uses only the eight initial training and eight designated validation
+images/groups; other roles stay unavailable. It reuses the existing model and adds
+explicit 128 MPS and 224 CUDA recipes, early stopping and guarded resume.
+
+Start with [TRAINING_COMMANDS.md](docs/TRAINING_COMMANDS.md),
+[KAGGLE_SETUP.md](docs/KAGGLE_SETUP.md), and
+[the Kaggle notebook](notebooks/TinyUSFM_Kaggle_Training.ipynb).
+[BASELINE_WORKFLOW_VERIFICATION.md](docs/BASELINE_WORKFLOW_VERIFICATION.md) records
+actual software checks and source-specific permission blockers. No real-data
+training result is claimed; clinical validation remains pending.

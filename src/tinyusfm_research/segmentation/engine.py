@@ -127,7 +127,13 @@ def validate(
             components = loss_fn.components(logits, mask)
             for key in totals:
                 totals[key] += float(components[key]) * image.shape[0]
-            metrics.update(torch.sigmoid(logits) >= threshold, mask, patients)
+            # Overlap reductions intentionally use float64. Compute them on CPU:
+            # MPS does not support float64 tensors, and metrics need no gradients.
+            metrics.update(
+                (torch.sigmoid(logits) >= threshold).detach().cpu(),
+                mask.detach().cpu(),
+                patients,
+            )
             images += image.shape[0]
             steps += 1
     result = _summarize(totals, images, steps)

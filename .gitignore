@@ -1,5 +1,6 @@
 # Local environments and caches
 .venv/
+.venv-mps/
 .python/
 .uv-cache/
 __pycache__/
@@ -19,6 +20,8 @@ checkpoints/**
 !checkpoints/README.md
 runs/**
 !runs/README.md
+outputs/**
+permissions/**
 reports/**
 !reports/README.md
 *.pth
